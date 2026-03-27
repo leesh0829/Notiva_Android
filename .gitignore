@@ -1,0 +1,24 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.gradle/
+.kotlin/
+.vscode/
+*.iml
+
+# Android / Gradle
+local.properties
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing / secrets
+*.jks
+*.keystore
+*.pem
+*.p12
+
+# Logs
+*.log
