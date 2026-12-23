@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private var appUpdates: AppUpdateController? = null
     private val container by lazy { (application as NovitaAndroidApplication).container }
     private var activeSession by mutableStateOf<RecorderSession?>(null)
     private var activityMessage by mutableStateOf<String?>(null)
@@ -82,6 +83,12 @@ class MainActivity : ComponentActivity() {
                 onDismissMessage = { activityMessage = null },
             )
         }
+        appUpdates = AppUpdateController.attach(this)
+    }
+
+    override fun onDestroy() {
+        appUpdates?.close()
+        super.onDestroy()
     }
 
     private fun handleStartRecording(
